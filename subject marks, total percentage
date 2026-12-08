@@ -1,0 +1,62 @@
+import java.util.*;
+
+public class subject {
+    public static void main(String[] args) {
+    Map<String,Integer> tamil = new HashMap<>();
+    Map<String,Integer> english = new HashMap<>();
+    Map<String,Integer> science = new HashMap<>();
+     
+     int d;
+     tamil.put("kim",70);
+     tamil.put("ben",75); 
+     tamil.put("ak",77);
+     tamil.put("vj",64);
+                
+     english.put("kim",60);
+     english.put("ben",55);
+     english.put("ak",57);
+     english.put("vj",84);
+
+     science.put("kim",50);
+     science.put("ben",65);
+     science.put("ak",67);
+     science.put("vj",74);
+
+     Map<String,Integer>tot=new HashMap<>();
+     for(String x:tamil.keySet())
+     {
+        d=tamil.get(x);
+        tot.put(x,d);
+     }
+
+     for(String x: english.keySet())
+     {
+       d=english.get(x);
+       tot.put(x,tot.get(x)+d);
+     }
+
+     for(String x: science.keySet())
+     {
+      d=science.get(x);
+      tot.put(x,tot.get(x)+d);
+     }
+     System.out.println(tot);
+     
+     Map<Integer,String> avg=new TreeMap<>(Collections.reverseOrder());
+     for(String x: tot.keySet())
+     {
+        avg.put((tot.get(x)/3),x);
+     }
+     System.out.println(avg);
+
+     int x=1;
+     for(Integer i : avg.keySet())
+     {
+       System.out.printf("%d %s - %d%n",x,avg.get(i),i);
+       x++;
+     }
+    }
+
+     
+
+}
